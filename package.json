@@ -7,5 +7,5 @@
     "validate": "node skills-system/scripts/validate-contracts.js && node skills-system/scripts/validate-skills.js && node skills-system/scripts/validate-fixtures.js && node skills-system/scripts/run-evals.js",
     "build": "node skills-system/scripts/build-all.js"
   },
-  "license": "UNLICENSED"
+  "license": "MIT"
 }

@@ -18,7 +18,7 @@ The skill system turns traffic-fine appeal work into controlled, reviewable agen
 
 ## Runtime Targets
 
-The planned build pipeline generates projections for:
+The build pipeline generates projections for:
 
 - Codex: `dist/codex/skills/`
 - Claude / Claude Code: `dist/claude/skills/`
@@ -42,6 +42,20 @@ Legal outputs must follow these rules:
 ## Data Safety
 
 Do not commit private case documents, unredacted personal data, credentials, production cookies, or private screenshots. Real cases may become fixtures only after redaction and review.
+
+## Public Visual Fixtures
+
+`assets/visual-fixtures/` contains privacy-redacted documentation images. They are included only to explain evidence patterns that skills should inspect:
+
+- camera evidence may show trajectories, detection boxes, and lanes;
+- visible markings do not automatically prove legal qualification;
+- the system must still check the document, authority, article, location, and missing facts.
+
+These assets are not legal evidence and must not be used as authoritative court material.
+
+## Example Flow
+
+See `examples/synthetic-case-flow.md` for a synthetic workflow showing how the orchestrator should route a case through classification, evidence audit, court routing, strategy, drafting, and final fail-closed review.
 
 ## Planning
 
