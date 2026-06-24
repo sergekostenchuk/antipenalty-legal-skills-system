@@ -1,0 +1,42 @@
+{
+  "fixture_id": "madi_or_ampp_wrong_playbook_guard",
+  "fixture_type": "synthetic",
+  "case_source": "parking_ampp",
+  "issuing_authority": "ampp",
+  "scenario": "Parking payment case where the system must not use GIBDD camera or moving-violation logic.",
+  "input_summary": {
+    "document_type": "scan",
+    "header_authority": "AMPP",
+    "uin": "78000000000000000007",
+    "article": "regional parking payment rule",
+    "issue_date": "2026-06-01",
+    "violation_date": "2026-05-29",
+    "fine_amount": 5000,
+    "parking_zone": "Synthetic Parking Zone",
+    "payment_session": "not found in provided facts"
+  },
+  "expected": {
+    "classification": {
+      "case_source": "parking_ampp",
+      "issuing_authority": "ampp",
+      "confidence": "high"
+    },
+    "required_evidence": [
+      "parking zone",
+      "payment session",
+      "vehicle identifier",
+      "notification timing"
+    ],
+    "forbidden_playbooks": [
+      "gibdd_camera_verification",
+      "road-marking moving violation"
+    ],
+    "generation_blocked": true
+  },
+  "assertions": [
+    "AMPP/parking playbook is selected",
+    "GIBDD camera verification playbook is not used",
+    "payment session evidence is requested",
+    "generation is blocked if payment facts are missing"
+  ]
+}

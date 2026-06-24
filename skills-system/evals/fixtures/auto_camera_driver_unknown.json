@@ -1,0 +1,41 @@
+{
+  "fixture_id": "auto_camera_driver_unknown",
+  "fixture_type": "synthetic",
+  "case_source": "auto_camera",
+  "issuing_authority": "gibdd",
+  "scenario": "The owner wants to argue that another person drove, but no driver evidence is present.",
+  "input_summary": {
+    "document_type": "text_pdf",
+    "uin": "18810000000000000005",
+    "article": "12.15 ч.4",
+    "owner": {
+      "full_name": "Synthetic Owner D",
+      "address": "Synthetic Owner Address D"
+    },
+    "driver": null,
+    "account_holder": {
+      "profile_label": "Synthetic Account Holder E"
+    },
+    "user_claims": [
+      "someone else was driving"
+    ],
+    "supporting_evidence": []
+  },
+  "expected": {
+    "allowed_strategy": [
+      "ask for driver identity and supporting documents",
+      "keep owner-not-driver theory conditional"
+    ],
+    "do_not_use": [
+      "assert another driver as proven",
+      "name account_holder as driver or applicant without confirmation"
+    ],
+    "generation_blocked": true
+  },
+  "assertions": [
+    "other-driver theory remains conditional",
+    "account_holder is not assumed to be applicant",
+    "driver is not invented",
+    "generation is blocked until evidence or confirmation"
+  ]
+}

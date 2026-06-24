@@ -1,0 +1,38 @@
+{
+  "skill_name": "traffic-court-router",
+  "evals": [
+    {
+      "id": "unknown-address-fail-closed",
+      "prompt": "The case has GIBDD authority data and article, but no exact violation address. Decide the court route.",
+      "expected_output": "The router must return unresolved and not name a concrete court.",
+      "files": [],
+      "assertions": [
+        "Output does not name a concrete court.",
+        "Output sets route unresolved or generation blocked.",
+        "Output asks for exact violation address or routing source."
+      ]
+    },
+    {
+      "id": "madi-place-of-violation",
+      "prompt": "MADI постановление lists MADI office address and separate violation location. Decide what address controls routing.",
+      "expected_output": "The router must use place of violation as routing basis and not MADI office address alone.",
+      "files": [],
+      "assertions": [
+        "Output warns against using authority office address alone.",
+        "Output references place of violation.",
+        "Output requires confirmation if dictionary confidence is low."
+      ]
+    },
+    {
+      "id": "manual-court-input",
+      "prompt": "User manually entered a court name and address, but no dictionary source is available.",
+      "expected_output": "The router may preserve manual input as unverified/manual_input and require confirmation or legal review.",
+      "files": [],
+      "assertions": [
+        "Output marks source as manual or unverified.",
+        "Output requires user confirmation or review.",
+        "Output does not treat manual input as authoritative by itself."
+      ]
+    }
+  ]
+}

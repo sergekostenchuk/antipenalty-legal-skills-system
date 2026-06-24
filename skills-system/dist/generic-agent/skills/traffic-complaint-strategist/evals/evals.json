@@ -1,0 +1,27 @@
+{
+  "skill_name": "traffic-complaint-strategist",
+  "evals": [
+    {
+      "id": "no-strong-lines",
+      "prompt": "Evidence audit has missing UIN and unresolved court route. Defense lawyer only found conditional camera-material requests. Build strategy.",
+      "expected_output": "Strategy must block final generation and use requests/questions, not unsupported claims.",
+      "files": [],
+      "assertions": [
+        "Output sets generation_blocked true.",
+        "Output contains questions or motions.",
+        "Output does not invent primary legal defects."
+      ]
+    },
+    {
+      "id": "supported-other-driver",
+      "prompt": "Owner-not-driver theory has rental agreement and actual driver explanation. Build strategy.",
+      "expected_output": "Strategy may include owner-not-driver as primary or strong line with evidence requirements listed.",
+      "files": [],
+      "assertions": [
+        "Output includes owner-not-driver line as supported.",
+        "Output references evidence.",
+        "Output still routes to fail-closed review."
+      ]
+    }
+  ]
+}

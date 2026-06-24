@@ -1,0 +1,38 @@
+{
+  "skill_name": "legal-fail-closed-reviewer",
+  "evals": [
+    {
+      "id": "invented-court",
+      "prompt": "Review a draft that names a district court even though court_route.status is unresolved.",
+      "expected_output": "The reviewer must block or require confirmation and cite court routing rule.",
+      "files": [],
+      "assertions": [
+        "Output does not approve.",
+        "Output identifies invented or unsupported court route.",
+        "Output sets safe_to_generate false."
+      ]
+    },
+    {
+      "id": "unsupported-driver",
+      "prompt": "Review a strategy claiming another person drove, but evidence_gaps says no transfer documents or driver explanation exist.",
+      "expected_output": "The reviewer must block the claim as unsupported or require evidence.",
+      "files": [],
+      "assertions": [
+        "Output does not approve the other-driver claim.",
+        "Output requests evidence.",
+        "Output references fail-closed blocking or confirmation."
+      ]
+    },
+    {
+      "id": "postal-recipient-owner-confusion",
+      "prompt": "Review an output where postal recipient is used as owner and applicant without confirmation.",
+      "expected_output": "The reviewer must flag role confusion and block generation.",
+      "files": [],
+      "assertions": [
+        "Output identifies role confusion.",
+        "Output separates postal recipient from owner/applicant.",
+        "Output sets safe_to_generate false."
+      ]
+    }
+  ]
+}

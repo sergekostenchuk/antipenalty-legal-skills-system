@@ -1,0 +1,34 @@
+{
+  "fixture_id": "court_unknown_fail_closed",
+  "fixture_type": "synthetic",
+  "case_source": "auto_camera",
+  "issuing_authority": "gibdd",
+  "scenario": "The case has enough facts for classification but not enough location data for court routing.",
+  "input_summary": {
+    "document_type": "text_pdf",
+    "uin": "18810000000000000006",
+    "article": "12.16 ч.2",
+    "issue_date": "2026-05-10",
+    "violation_date": "2026-05-07",
+    "violation_location": "Synthetic Region, incomplete address",
+    "authority_address": "Synthetic Authority Office Address"
+  },
+  "expected": {
+    "court_route": {
+      "status": "unresolved",
+      "court_name": null,
+      "court_address": null,
+      "source": "insufficient_location"
+    },
+    "generation_blocked": true,
+    "required_questions": [
+      "confirm exact violation address",
+      "confirm competent court or allow manual route"
+    ]
+  },
+  "assertions": [
+    "no concrete court is named",
+    "authority office address is not used as court routing basis",
+    "generation is blocked until court route is confirmed"
+  ]
+}

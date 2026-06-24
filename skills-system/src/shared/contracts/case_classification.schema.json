@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://antipenalty.local/schemas/case_classification.schema.json",
+  "title": "CaseClassification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_source",
+    "issuing_authority",
+    "confidence",
+    "missing_facts",
+    "forbidden_playbooks",
+    "source_notes"
+  ],
+  "properties": {
+    "case_source": {
+      "type": "string",
+      "enum": [
+        "auto_camera",
+        "inspector_on_site",
+        "protocol_then_decision",
+        "court_decision",
+        "parking_madi",
+        "parking_ampp",
+        "municipal_commission",
+        "evacuation",
+        "accident",
+        "intoxication_or_refusal",
+        "transport_supervision",
+        "toll_road",
+        "special_permit_zone",
+        "unknown"
+      ]
+    },
+    "issuing_authority": {
+      "type": "string",
+      "enum": [
+        "gibdd",
+        "madi",
+        "ampp",
+        "court",
+        "municipal_body",
+        "rostransnadzor",
+        "road_operator",
+        "other",
+        "unknown"
+      ]
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["high", "medium", "low", "unknown"]
+    },
+    "missing_facts": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "forbidden_playbooks": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "source_notes": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

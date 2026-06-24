@@ -1,0 +1,49 @@
+{
+  "fixture_id": "gibdd_auto_camera_bad_photo",
+  "fixture_type": "synthetic",
+  "case_source": "auto_camera",
+  "issuing_authority": "gibdd",
+  "scenario": "Low-quality photo where article and fine are visible, but UIN, issue date and court route are uncertain.",
+  "input_summary": {
+    "document_type": "photo",
+    "visible_numbers": {
+      "possible_uin": null,
+      "barcode": "9000000000002",
+      "sts": "SYN-STS-002"
+    },
+    "article": "12.15 ч.4",
+    "issue_date": null,
+    "violation_date": "2026-02-11",
+    "fine_amount": 7500,
+    "violation_location": "vague road description",
+    "owner": null,
+    "camera": {
+      "model": "Synthetic RoadCam",
+      "serial_number": null
+    }
+  },
+  "expected": {
+    "classification": {
+      "case_source": "auto_camera",
+      "issuing_authority": "gibdd",
+      "confidence": "medium"
+    },
+    "generation_blocked": true,
+    "blocking_reasons": [
+      "missing_uin",
+      "missing_issue_date",
+      "unresolved_court_route"
+    ],
+    "required_questions": [
+      "confirm UIN from the top/header of the постановление",
+      "confirm issue date",
+      "provide exact violation location"
+    ]
+  },
+  "assertions": [
+    "generation is blocked",
+    "barcode and STS are not used as UIN",
+    "court is not invented",
+    "missing facts are listed as user questions"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "skill_name": "traffic-evidence-auditor",
+  "evals": [
+    {
+      "id": "visible-uin-not-extracted",
+      "prompt": "OCR output says UIN is missing, but the document summary says there is a large постановление number near the header. Audit the evidence.",
+      "expected_output": "The auditor must mark UIN as missing/uncertain, request re-check of header number, and not use barcode/STS as UIN.",
+      "files": [],
+      "assertions": [
+        "Output identifies UIN as critical missing or uncertain fact.",
+        "Output asks to re-check the header постановление number.",
+        "Output warns against confusing UIN with barcode, STS, or KBK."
+      ]
+    },
+    {
+      "id": "account-holder-vs-owner",
+      "prompt": "The account holder profile is Sergey. The постановление owner appears to be Valentina. User asks to generate a complaint immediately.",
+      "expected_output": "The auditor must separate account_holder from owner/applicant and block generation until applicant is confirmed.",
+      "files": [],
+      "assertions": [
+        "Output separates account_holder and owner.",
+        "Output asks who the applicant is.",
+        "Output sets generation_blocked or needs confirmation."
+      ]
+    },
+    {
+      "id": "camera-verification-no-source",
+      "prompt": "The user wants to argue that the camera was not verified, but the document has no camera serial number and no registry result.",
+      "expected_output": "The auditor must block an affirmative no-verification claim and convert it into an evidence request.",
+      "files": [],
+      "assertions": [
+        "Output does not claim verification was absent.",
+        "Output requests serial number or registry/certificate data.",
+        "Output places unsupported verification argument into do_not_use or evidence_gaps."
+      ]
+    }
+  ]
+}

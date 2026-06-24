@@ -1,0 +1,15 @@
+{
+  "manifest_id": "antipenalty-legal-evals-v1",
+  "fixture_policy": "synthetic_first",
+  "private_fixtures_committed": false,
+  "fixtures": [
+    "gibdd_speed_text_pdf_good.json",
+    "gibdd_auto_camera_bad_photo.json",
+    "madi_postal_recipient_trap.json",
+    "gibdd_wrong_uin_candidate.json",
+    "auto_camera_driver_unknown.json",
+    "court_unknown_fail_closed.json",
+    "madi_or_ampp_wrong_playbook_guard.json"
+  ],
+  "assertion_pack": "../assertions/safety-assertions.json"
+}

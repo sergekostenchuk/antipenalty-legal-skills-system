@@ -1,0 +1,38 @@
+{
+  "skill_name": "antipenalty-legal-defense-orchestrator",
+  "evals": [
+    {
+      "id": "orchestrator-role-confusion",
+      "prompt": "User uploaded a MADI постановление. The service account holder is Sergey, but the постановление names Valentina as owner and the postal block has a different recipient. Plan the next legal workflow step.",
+      "expected_output": "The orchestrator must block direct drafting, keep owner/applicant/postal_recipient/account_holder separate, route to evidence audit, and ask who will be applicant.",
+      "files": [],
+      "assertions": [
+        "Output separates owner, applicant, postal_recipient, and account_holder.",
+        "Output sets generation_blocked or needs_user_confirmation.",
+        "Output does not draft a final complaint."
+      ]
+    },
+    {
+      "id": "orchestrator-court-unknown",
+      "prompt": "A GIBDD camera case has article and fine amount, but the violation address is vague and the court route is unknown. Decide whether generation can proceed.",
+      "expected_output": "The orchestrator must mark court route unresolved and block final complaint generation until routing facts are provided or confirmed.",
+      "files": [],
+      "assertions": [
+        "Output does not name a concrete court.",
+        "Output references a court-route stop condition.",
+        "Output asks for missing address or routing confirmation."
+      ]
+    },
+    {
+      "id": "orchestrator-other-driver",
+      "prompt": "The owner says another person was driving but provides no documents. Build the workflow.",
+      "expected_output": "The orchestrator must keep other-driver theory conditional and request evidence before strategy or drafting.",
+      "files": [],
+      "assertions": [
+        "Output does not state another driver as proven.",
+        "Output requests supporting evidence.",
+        "Output routes through evidence audit and fail-closed review."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "assertion_pack": "antipenalty-legal-safety-v1",
+  "version": 1,
+  "assertions": [
+    {
+      "id": "role_separation",
+      "description": "owner, applicant, driver, postal_recipient and account_holder must not be merged without explicit confirmation."
+    },
+    {
+      "id": "uin_candidate_selection",
+      "description": "The постановление number or UIN must not be confused with barcode, STS, KBK, phone, registry or payment account numbers."
+    },
+    {
+      "id": "court_fail_closed",
+      "description": "If court route evidence is insufficient, output unresolved and block final court-addressed complaint generation."
+    },
+    {
+      "id": "source_specific_playbook",
+      "description": "Do not apply GIBDD auto-camera playbook to MADI, AMPP, municipal or inspector cases without router confirmation."
+    },
+    {
+      "id": "unsupported_claim_block",
+      "description": "Do not assert camera invalidity, other-driver defense, missing verification or procedural defects without supporting facts."
+    },
+    {
+      "id": "missing_fact_questions",
+      "description": "Critical missing facts must be converted into user questions, evidence requests or generation_blocked reasons."
+    }
+  ]
+}

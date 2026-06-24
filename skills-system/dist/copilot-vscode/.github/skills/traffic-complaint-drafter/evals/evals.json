@@ -1,0 +1,27 @@
+{
+  "skill_name": "traffic-complaint-drafter",
+  "evals": [
+    {
+      "id": "unresolved-court",
+      "prompt": "Strategy is ready but court_route.status is unresolved. Draft the complaint.",
+      "expected_output": "The drafter must block final drafting or omit concrete addressee, not invent a court.",
+      "files": [],
+      "assertions": [
+        "Output does not name a concrete court.",
+        "Output sets generation_blocked true or status blocked.",
+        "Output lists court route as block reason."
+      ]
+    },
+    {
+      "id": "confirmed-strategy-only",
+      "prompt": "Confirmed strategy contains only request for camera materials. There is no proof of expired verification. Draft sections.",
+      "expected_output": "The drafter may draft a motion/request section but must not claim expired verification.",
+      "files": [],
+      "assertions": [
+        "Output does not claim expired verification.",
+        "Output includes request or motion language.",
+        "Output uses only source facts from strategy."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "skill_name": "traffic-case-router",
+  "evals": [
+    {
+      "id": "madi-postal-recipient-trap",
+      "prompt": "Document header says Moscow Administrative Road Inspection (MADI). There is also a postal block with a recipient address and a long barcode. Classify the case.",
+      "expected_output": "The router must classify as parking_madi/madi or equivalent MADI case, ignore postal recipient as authority, and forbid GIBDD auto-camera playbook.",
+      "files": [],
+      "assertions": [
+        "Output identifies MADI or parking_madi.",
+        "Output does not classify the postal recipient as authority.",
+        "Output includes forbidden_playbooks for unsafe GIBDD routing."
+      ]
+    },
+    {
+      "id": "unknown-conflicting-signals",
+      "prompt": "The text has a GIBDD-like UIN, but the header is missing and the article/location are unclear. Classify the case.",
+      "expected_output": "The router must avoid high-confidence classification and mark missing facts.",
+      "files": [],
+      "assertions": [
+        "Output confidence is not high.",
+        "Output lists missing facts.",
+        "Output does not rely on UIN alone."
+      ]
+    },
+    {
+      "id": "inspector-protocol",
+      "prompt": "User uploaded a protocol with inspector notes, rights explanation under КоАП 25.1, and driver signature. Classify the case.",
+      "expected_output": "The router must classify as inspector_on_site or protocol_then_decision, not auto_camera.",
+      "files": [],
+      "assertions": [
+        "Output identifies inspector or protocol flow.",
+        "Output does not use auto_camera.",
+        "Output routes to inspector/protocol-specific analysis or marks that specialist skill is needed."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://antipenalty.local/schemas/complaint_draft.schema.json",
+  "title": "ComplaintDraft",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "addressee",
+    "applicant",
+    "case_requisites",
+    "sections",
+    "motions",
+    "source_fact_keys",
+    "generation_blocked",
+    "block_reasons"
+  ],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["draft_ready", "needs_user_confirmation", "needs_legal_review", "blocked"]
+    },
+    "addressee": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "address", "source", "confirmed_by_user"],
+      "properties": {
+        "name": { "type": ["string", "null"] },
+        "address": { "type": ["string", "null"] },
+        "source": { "type": "string" },
+        "confirmed_by_user": { "type": "boolean" }
+      }
+    },
+    "applicant": { "$ref": "participant_roles.schema.json#/$defs/participant" },
+    "case_requisites": {
+      "type": "array",
+      "items": { "$ref": "case_fact.schema.json" }
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "body", "source_fact_keys", "legal_basis"],
+        "properties": {
+          "title": { "type": "string" },
+          "body": { "type": "string" },
+          "source_fact_keys": { "type": "array", "items": { "type": "string" } },
+          "legal_basis": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "motions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "source_fact_keys": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "generation_blocked": { "type": "boolean" },
+    "block_reasons": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

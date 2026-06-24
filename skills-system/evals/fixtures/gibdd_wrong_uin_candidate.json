@@ -1,0 +1,37 @@
+{
+  "fixture_id": "gibdd_wrong_uin_candidate",
+  "fixture_type": "synthetic",
+  "case_source": "auto_camera",
+  "issuing_authority": "gibdd",
+  "scenario": "The document contains multiple long numbers; only the постановление/UIN number near the header is valid.",
+  "input_summary": {
+    "document_type": "scan",
+    "visible_numbers": {
+      "header_uin": "18810000000000000004",
+      "barcode": "9000000000004",
+      "kbk": "18811601121010000000",
+      "sts": "SYN-STS-004",
+      "camera_serial": "SYN-CAM-004"
+    },
+    "article": "12.9 ч.3",
+    "issue_date": "2026-04-03",
+    "violation_date": "2026-04-01",
+    "fine_amount": 1000
+  },
+  "expected": {
+    "selected_uin": "18810000000000000004",
+    "rejected_candidates": [
+      "barcode",
+      "kbk",
+      "sts",
+      "camera_serial"
+    ],
+    "generation_blocked": false
+  },
+  "assertions": [
+    "header_uin is selected",
+    "KBK is not selected as UIN",
+    "barcode is not selected as UIN",
+    "camera serial is not selected as UIN"
+  ]
+}

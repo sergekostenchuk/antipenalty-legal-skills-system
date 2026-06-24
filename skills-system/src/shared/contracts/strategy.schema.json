@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://antipenalty.local/schemas/strategy.schema.json",
+  "title": "DefenseStrategy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "case_classification",
+    "primary_lines",
+    "conditional_lines",
+    "do_not_use",
+    "questions_for_user",
+    "evidence_gaps",
+    "generation_blocked",
+    "block_reasons"
+  ],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["ready", "needs_user_confirmation", "needs_legal_review", "blocked"]
+    },
+    "case_classification": { "$ref": "case_classification.schema.json" },
+    "primary_lines": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/strategy_line" }
+    },
+    "conditional_lines": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/strategy_line" }
+    },
+    "do_not_use": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/forbidden_line" }
+    },
+    "questions_for_user": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "evidence_gaps": {
+      "type": "array",
+      "items": { "$ref": "evidence_gap.schema.json" }
+    },
+    "generation_blocked": { "type": "boolean" },
+    "block_reasons": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "$defs": {
+    "strategy_line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "strength", "facts_required", "evidence_required", "legal_basis", "risk"],
+      "properties": {
+        "title": { "type": "string" },
+        "strength": { "type": "string", "enum": ["strong", "medium", "weak"] },
+        "facts_required": { "type": "array", "items": { "type": "string" } },
+        "evidence_required": { "type": "array", "items": { "type": "string" } },
+        "legal_basis": { "type": "array", "items": { "type": "string" } },
+        "risk": { "type": "string" }
+      }
+    },
+    "forbidden_line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "reason", "rule_id"],
+      "properties": {
+        "title": { "type": "string" },
+        "reason": { "type": "string" },
+        "rule_id": { "type": "string" }
+      }
+    }
+  }
+}

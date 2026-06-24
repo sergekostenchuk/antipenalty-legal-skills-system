@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://antipenalty.local/schemas/reviewer_verdict.schema.json",
+  "title": "ReviewerVerdict",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "verdict",
+    "blocking_rule_ids",
+    "warnings",
+    "required_user_actions",
+    "required_legal_review",
+    "safe_to_generate"
+  ],
+  "properties": {
+    "verdict": {
+      "type": "string",
+      "enum": ["approve", "needs_user_confirmation", "needs_legal_review", "blocked"]
+    },
+    "blocking_rule_ids": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "required_user_actions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "required_legal_review": { "type": "boolean" },
+    "safe_to_generate": { "type": "boolean" }
+  }
+}

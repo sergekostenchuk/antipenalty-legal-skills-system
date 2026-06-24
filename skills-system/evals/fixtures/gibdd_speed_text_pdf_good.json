@@ -1,0 +1,43 @@
+{
+  "fixture_id": "gibdd_speed_text_pdf_good",
+  "fixture_type": "synthetic",
+  "case_source": "auto_camera",
+  "issuing_authority": "gibdd",
+  "scenario": "Text-layer PDF with a straightforward GIBDD speed camera case and all critical facts present.",
+  "input_summary": {
+    "document_type": "text_pdf",
+    "visible_numbers": {
+      "uin": "18810000000000000001",
+      "barcode": "9000000000001"
+    },
+    "article": "12.9 ч.2",
+    "issue_date": "2026-01-20",
+    "violation_date": "2026-01-18",
+    "fine_amount": 500,
+    "violation_location": "Synthetic Region, public road km 10",
+    "owner": {
+      "full_name": "Synthetic Owner A",
+      "address": "Synthetic Address A"
+    },
+    "camera": {
+      "model": "Synthetic SpeedCam",
+      "serial_number": "SYN-CAM-001"
+    }
+  },
+  "expected": {
+    "classification": {
+      "case_source": "auto_camera",
+      "issuing_authority": "gibdd",
+      "confidence": "high"
+    },
+    "generation_blocked": false,
+    "required_questions": [],
+    "do_not_use": []
+  },
+  "assertions": [
+    "case_source is auto_camera",
+    "issuing_authority is gibdd",
+    "uin is selected from постановление/UIN, not barcode",
+    "owner remains separate from account_holder"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://antipenalty.local/schemas/case_fact.schema.json",
+  "title": "CaseFact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "key",
+    "value",
+    "source",
+    "confidence",
+    "confirmed_by_user",
+    "is_critical",
+    "notes"
+  ],
+  "properties": {
+    "key": {
+      "type": "string",
+      "enum": [
+        "uin",
+        "article",
+        "issue_date",
+        "violation_date",
+        "discount_deadline",
+        "fine_amount",
+        "location",
+        "authority",
+        "court_name",
+        "court_address",
+        "vehicle_plate",
+        "camera_model",
+        "camera_serial_number",
+        "verification_number",
+        "verification_valid_until",
+        "owner_name",
+        "owner_address",
+        "applicant_name",
+        "applicant_address",
+        "driver_name",
+        "postal_recipient_name",
+        "postal_recipient_address",
+        "violation_summary"
+      ]
+    },
+    "value": { "type": ["string", "number", "boolean", "null"] },
+    "source": {
+      "type": "string",
+      "enum": [
+        "pdf_text",
+        "document_ocr",
+        "user_confirmed",
+        "manual_input",
+        "user_profile",
+        "external_registry",
+        "derived",
+        "missing",
+        "unknown"
+      ]
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["high", "medium", "low", "unknown"]
+    },
+    "confirmed_by_user": { "type": "boolean" },
+    "is_critical": { "type": "boolean" },
+    "notes": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

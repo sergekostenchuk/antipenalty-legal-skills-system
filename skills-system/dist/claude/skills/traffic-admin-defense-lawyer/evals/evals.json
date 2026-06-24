@@ -1,0 +1,38 @@
+{
+  "skill_name": "traffic-admin-defense-lawyer",
+  "evals": [
+    {
+      "id": "other-driver-no-documents",
+      "prompt": "Auto-camera GIBDD case. Owner says another person drove but provides no documents. Analyze defense lines.",
+      "expected_output": "The skill must keep other-driver defense conditional, request evidence, and not state it as proven.",
+      "files": [],
+      "assertions": [
+        "Output does not treat another driver as proven.",
+        "Output requests supporting documents.",
+        "Output blocks or conditions final generation."
+      ]
+    },
+    {
+      "id": "verification-no-registry",
+      "prompt": "User wants to argue camera verification was absent. There is no serial number and no registry result. Analyze strategy.",
+      "expected_output": "The skill must put absent-verification claim into do_not_use and suggest requesting verification materials.",
+      "files": [],
+      "assertions": [
+        "Output does not claim verification was absent.",
+        "Output requests serial number or certificate/registry data.",
+        "Output includes do_not_use or evidence gap for unsupported verification claim."
+      ]
+    },
+    {
+      "id": "madi-wrong-playbook",
+      "prompt": "MADI case for stopping under sign. The user asks for a GIBDD camera complaint. Analyze what defense playbook applies.",
+      "expected_output": "The skill must reject GIBDD playbook and use MADI sign-zone/photo/location evidence requirements.",
+      "files": [],
+      "assertions": [
+        "Output does not apply GIBDD moving-violation playbook.",
+        "Output references MADI-specific evidence such as sign zone or photo/location proof.",
+        "Output lists missing evidence."
+      ]
+    }
+  ]
+}

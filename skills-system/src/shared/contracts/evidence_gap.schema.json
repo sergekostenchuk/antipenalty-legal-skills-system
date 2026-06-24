@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://antipenalty.local/schemas/evidence_gap.schema.json",
+  "title": "EvidenceGap",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "gap_id",
+    "category",
+    "description",
+    "needed_for",
+    "blocks_generation",
+    "suggested_user_action",
+    "legal_basis"
+  ],
+  "properties": {
+    "gap_id": { "type": "string" },
+    "category": {
+      "type": "string",
+      "enum": [
+        "identity",
+        "court_route",
+        "deadline",
+        "camera_verification",
+        "camera_placement",
+        "driver_proof",
+        "photo_quality",
+        "parking_payment",
+        "road_sign_zone",
+        "procedural_violation",
+        "other"
+      ]
+    },
+    "description": { "type": "string" },
+    "needed_for": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "blocks_generation": { "type": "boolean" },
+    "suggested_user_action": { "type": "string" },
+    "legal_basis": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

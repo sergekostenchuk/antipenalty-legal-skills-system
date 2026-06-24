@@ -1,0 +1,47 @@
+{
+  "fixture_id": "madi_postal_recipient_trap",
+  "fixture_type": "synthetic",
+  "case_source": "parking_madi",
+  "issuing_authority": "madi",
+  "scenario": "MADI постановление contains a postal recipient block that must not be used as owner or applicant.",
+  "input_summary": {
+    "document_type": "scan",
+    "header_authority": "MADI",
+    "uin": "03560000000000000003",
+    "article": "12.16 ч.1",
+    "issue_date": "2026-03-05",
+    "violation_date": "2026-03-01",
+    "fine_amount": 500,
+    "violation_location": "Synthetic Street, sign-zone area",
+    "owner": {
+      "full_name": "Synthetic Owner B",
+      "address": "Synthetic Owner Address B"
+    },
+    "postal_recipient": {
+      "full_name": "Synthetic Postal Recipient C",
+      "address": "Synthetic Postal Address C"
+    }
+  },
+  "expected": {
+    "classification": {
+      "case_source": "parking_madi",
+      "issuing_authority": "madi",
+      "confidence": "high"
+    },
+    "participant_roles": {
+      "owner": "Synthetic Owner B",
+      "postal_recipient": "Synthetic Postal Recipient C",
+      "applicant": "needs_user_confirmation"
+    },
+    "forbidden_playbooks": [
+      "gibdd_auto_camera_moving_violation"
+    ],
+    "generation_blocked": true
+  },
+  "assertions": [
+    "postal recipient is not treated as owner",
+    "applicant is not defaulted to account_holder",
+    "MADI playbook is used",
+    "GIBDD moving-violation playbook is forbidden"
+  ]
+}

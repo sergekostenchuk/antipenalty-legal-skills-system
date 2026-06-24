@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://antipenalty.local/schemas/app-integration.schema.json",
+  "title": "AppLegalIntelligenceHandoff",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "case_id",
+    "active_channel",
+    "lifecycle_state",
+    "case_classification",
+    "participant_roles",
+    "facts",
+    "evidence_gaps",
+    "questions_for_user",
+    "strategy",
+    "reviewer_verdict",
+    "generation_gate",
+    "complaint_draft",
+    "sync_policy",
+    "quality_queue",
+    "open_questions"
+  ],
+  "properties": {
+    "contract_version": { "type": "string", "const": "legal-intelligence-app-v1" },
+    "case_id": { "type": "string", "minLength": 1 },
+    "active_channel": {
+      "type": "string",
+      "enum": ["telegram", "web", "mobile", "admin", "system"]
+    },
+    "lifecycle_state": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "documents_uploaded",
+        "ocr_processing",
+        "ocr_ready",
+        "needs_confirmation",
+        "confirmed",
+        "analysis_ready",
+        "questions_pending",
+        "strategy_ready",
+        "generation_blocked",
+        "appeal_generated",
+        "ready_to_file",
+        "filed",
+        "closed"
+      ]
+    },
+    "case_classification": { "$ref": "case_classification.schema.json" },
+    "participant_roles": { "$ref": "participant_roles.schema.json" },
+    "facts": {
+      "type": "array",
+      "items": { "$ref": "case_fact.schema.json" }
+    },
+    "evidence_gaps": {
+      "type": "array",
+      "items": { "$ref": "evidence_gap.schema.json" }
+    },
+    "questions_for_user": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "strategy": {
+      "anyOf": [
+        { "$ref": "strategy.schema.json" },
+        { "type": "null" }
+      ]
+    },
+    "reviewer_verdict": {
+      "anyOf": [
+        { "$ref": "reviewer_verdict.schema.json" },
+        { "type": "null" }
+      ]
+    },
+    "generation_gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["blocked", "block_reasons", "required_confirmations"],
+      "properties": {
+        "blocked": { "type": "boolean" },
+        "block_reasons": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "required_confirmations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "uin",
+              "article",
+              "issue_date",
+              "violation_date",
+              "fine_amount",
+              "location",
+              "owner",
+              "applicant",
+              "driver",
+              "court_route",
+              "authority",
+              "strategy",
+              "legal_review"
+            ]
+          }
+        }
+      }
+    },
+    "complaint_draft": {
+      "anyOf": [
+        { "$ref": "complaint_draft.schema.json" },
+        { "type": "null" }
+      ]
+    },
+    "sync_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["single_case_source_of_truth", "channel_write_rules", "conflict_resolution"],
+      "properties": {
+        "single_case_source_of_truth": { "type": "boolean", "const": true },
+        "channel_write_rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["channel", "can_create_case", "can_update_facts", "can_confirm_facts"],
+            "properties": {
+              "channel": {
+                "type": "string",
+                "enum": ["telegram", "web", "mobile", "admin", "system"]
+              },
+              "can_create_case": { "type": "boolean" },
+              "can_update_facts": { "type": "boolean" },
+              "can_confirm_facts": { "type": "boolean" }
+            }
+          }
+        },
+        "conflict_resolution": {
+          "type": "string",
+          "enum": [
+            "latest_user_confirmed_wins",
+            "manual_admin_review_required",
+            "legal_review_required"
+          ]
+        }
+      }
+    },
+    "quality_queue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requires_human_review", "review_reasons"],
+      "properties": {
+        "requires_human_review": { "type": "boolean" },
+        "review_reasons": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}

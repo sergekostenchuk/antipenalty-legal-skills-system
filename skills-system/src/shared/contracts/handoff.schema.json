@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://antipenalty.local/schemas/handoff.schema.json",
+  "title": "SkillHandoff",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "from_skill",
+    "to_skill",
+    "case_id",
+    "payload_type",
+    "payload",
+    "stop_conditions",
+    "active_rule_ids"
+  ],
+  "properties": {
+    "from_skill": { "type": "string" },
+    "to_skill": { "type": "string" },
+    "case_id": { "type": ["string", "null"] },
+    "payload_type": {
+      "type": "string",
+      "enum": [
+        "classification",
+        "facts",
+        "evidence_audit",
+        "court_route",
+        "strategy",
+        "complaint_draft",
+        "reviewer_verdict"
+      ]
+    },
+    "payload": { "type": "object" },
+    "stop_conditions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "active_rule_ids": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

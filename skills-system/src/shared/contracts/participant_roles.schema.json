@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://antipenalty.local/schemas/participant_roles.schema.json",
+  "title": "ParticipantRoles",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "owner",
+    "applicant",
+    "driver",
+    "postal_recipient",
+    "account_holder",
+    "role_conflicts"
+  ],
+  "properties": {
+    "owner": { "$ref": "#/$defs/participant" },
+    "applicant": { "$ref": "#/$defs/participant" },
+    "driver": { "$ref": "#/$defs/participant" },
+    "postal_recipient": { "$ref": "#/$defs/participant" },
+    "account_holder": { "$ref": "#/$defs/participant" },
+    "role_conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["field", "risk", "resolution_required"],
+        "properties": {
+          "field": { "type": "string" },
+          "risk": { "type": "string" },
+          "resolution_required": { "type": "boolean" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "participant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["full_name", "address", "source", "confidence", "confirmed_by_user"],
+      "properties": {
+        "full_name": { "type": ["string", "null"] },
+        "address": { "type": ["string", "null"] },
+        "phone": { "type": ["string", "null"] },
+        "source": {
+          "type": "string",
+          "enum": [
+            "document_ocr",
+            "pdf_text",
+            "user_profile",
+            "user_confirmed",
+            "manual_input",
+            "unknown"
+          ]
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["high", "medium", "low", "unknown"]
+        },
+        "confirmed_by_user": { "type": "boolean" }
+      }
+    }
+  }
+}
